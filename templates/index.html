@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Flask Clock</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background-color: #111827;
+      color: #f9fafb;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .clock {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 1.5rem 2.5rem;
+      border-radius: 1rem;
+      background-color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock" class="clock">{{ initial_time }}</div>
+
+  <script>
+    const clockEl = document.getElementById("clock");
+
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const period = hours >= 12 ? "PM" : "AM";
+
+      hours = hours % 12 || 12;
+      const formattedHours = String(hours).padStart(2, "0");
+
+      clockEl.textContent = `${formattedHours}:${minutes}:${seconds} ${period}`;
+    }
+
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
+
